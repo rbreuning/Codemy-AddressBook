@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+
+      {% if dsp2_contact.image %}
+        <img src="{{dsp2_contact.image.url}}" class="img-fluid rounded-start" alt="..." width="100">
+      {% endif %}
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">{{ dsp2_contact }}</h5>
+        <p class="card-text">
+          
+          <strong> Email: </strong>{{ dsp2_contact.email }}<br/> 
+          <strong> Address1: </strong>{{ dsp2_contact.address1 }}<br/> 
+          <strong> Address2: </strong>{{ dsp2_contact.address2 }}<br/> 
+          <strong> City: </strong>{{ dsp2_contact.city }}<br/> 
+
+  <br/>
+       
+        </p>
+                <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+      </div>
+    </div>
+  </div>
+</div>
+<a href="{% url 'home' %}" class="btn btn-outline-secondary">Back</a>
+
+<a href="{% url 'delete' dsp2_contact.id %}" class="btn btn-danger">Delete</a> 
+
+<br/>
+ 
+<form method="POST" enctype="multipart/form-data">
+
+  {% csrf_token %}
+  {{ form.as_p }}
+<br/>
+<button type="submit" class="btn btn-secondary">Update Contact
+</button>
+</form>
+{% endblock %}
